@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منيو المطعم</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* الصفحة الرئيسية */
+  #home {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+  }
+  .category-card {
+    width: 200px;
+    height: 200px;
+    margin: 15px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .category-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+  .category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .category-card span {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(0,0,0,0.6);
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: bold;
+  }
+
+  /* صفحات الأقسام */
+  .section {
+    display: none;
+    padding: 20px;
+  }
+  .section.active {
+    display: block;
+  }
+  .back-btn {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background-color: #ff7043;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .product-card {
+    width: 180px;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 10px;
+    position: relative;
+  }
+  .product-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .product-card h4 {
+    margin: 10px 0 5px;
+    font-size: 16px;
+  }
+  .product-card p {
+    margin: 0;
+    font-weight: bold;
+  }
+  .ingredients-btn {
+    margin-top: 10px;
+    cursor: pointer;
+    color: #ff7043;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ingredients-list {
+    display: none;
+    margin-top: 5px;
+    background-color: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- الصفحة الرئيسية -->
+<div id="home">
+  <div class="category-card" onclick="openSection('juices')">
+    <img src="https://via.placeholder.com/200x200?text=عصائر" alt="عصائر">
+    <span>ركن العصائر</span>
+  </div>
+  <div class="category-card" onclick="openSection('shisha')">
+    <img src="https://via.placeholder.com/200x200?text=شيشة" alt="شيشة">
+    <span>ركن الشيشة</span>
+  </div>
+  <div class="category-card" onclick="openSection('hot')">
+    <img src="https://via.placeholder.com/200x200?text=سخن" alt="سخن">
+    <span>ركن السخن</span>
+  </div>
+</div>
+
+<!-- قسم العصائر -->
+<div id="juices" class="section">
+  <button class="back-btn" onclick="goBack()">الرجوع</button>
+  <h2>ركن العصائر</h2>
+  <div class="products">
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=عصير+فراولة" alt="عصير فراولة">
+      <h4>عصير فراولة</h4>
+      <p>10 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        فراولة<br>سكر<br>ماء
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=عصير+مانجا" alt="عصير مانجا">
+      <h4>عصير مانجا</h4>
+      <p>12 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        مانجا<br>سكر<br>ماء
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=عصير+جوافة" alt="عصير جوافة">
+      <h4>عصير جوافة</h4>
+      <p>11 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        جوافة<br>سكر<br>ماء
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=عصير+بطيخ" alt="عصير بطيخ">
+      <h4>عصير بطيخ</h4>
+      <p>10 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        بطيخ<br>سكر<br>ماء
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- قسم الشيشة -->
+<div id="shisha" class="section">
+  <button class="back-btn" onclick="goBack()">الرجوع</button>
+  <h2>ركن الشيشة</h2>
+  <div class="products">
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=شيشة+تفاح" alt="شيشة تفاح">
+      <h4>شيشة تفاح</h4>
+      <p>20 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        تفاح<br>معسل
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=شيشة+قص" alt="شيشة قص">
+      <h4>شيشة قص</h4>
+      <p>22 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        قص<br>معسل
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=شيشة+معسل" alt="شيشة معسل">
+      <h4>شيشة معسل</h4>
+      <p>25 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        معسل فقط
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=شيشة+مكس+فواكه" alt="شيشة مكس فواكه">
+      <h4>شيشة مكس فواكه</h4>
+      <p>28 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        تفاح<br>مانجا<br>بطيخ
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- قسم السخن -->
+<div id="hot" class="section">
+  <button class="back-btn" onclick="goBack()">الرجوع</button>
+  <h2>ركن السخن</h2>
+  <div class="products">
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=شاي+بلبن" alt="شاي بلبن">
+      <h4>شاي بلبن</h4>
+      <p>8 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        شاي<br>لبن
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=شاي+بنعناع" alt="شاي بنعناع">
+      <h4>شاي بنعناع</h4>
+      <p>7 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        شاي<br>نعناع
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=شاي+كرك" alt="شاي كرك">
+      <h4>شاي كرك</h4>
+      <p>9 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        شاي<br>حليب<br>بهارات كرك
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=شاي+ينسون+ونعناع" alt="شاي ينسون ونعناع">
+      <h4>شاي ينسون ونعناع</h4>
+      <p>8 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        ينسون<br>نعناع<br>شاي
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=حلبة" alt="حلبة">
+      <h4>حلبة</h4>
+      <p>6 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        حلبة<br>ماء ساخن
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/180x120?text=زنجبيل" alt="زنجبيل">
+      <h4>زنجبيل</h4>
+      <p>7 جنيه</p>
+      <div class="ingredients-btn" onclick="toggleIngredients(this)">المكونات ▼</div>
+      <div class="ingredients-list">
+        زنجبيل<br>ماء ساخن
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openSection(sectionId) {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById(sectionId).classList.add('active');
+  }
+
+  function goBack() {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById('home').style.display = 'flex';
+  }
+
+  function toggleIngredients(btn) {
+    const list = btn.nextElementSibling;
+    if (list.style.display === 'block') {
+      list.style.display = 'none';
+      btn.textContent = 'المكونات ▼';
+    } else {
+      list.style.display = 'block';
+      btn.textContent = 'المكونات ▲';
+    }
+  }
+</script>
+
+</body>
+</html>
